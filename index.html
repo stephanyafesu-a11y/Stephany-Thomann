@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Política de segurança de conteúdo: o site só carrega arquivos do próprio endereço -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#111827">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Stephany Thomann | Tecnologia, IA e Inovação">
+  <meta property="og:description" content="Sou estudante de tecnologia e jovem profissional em formação, com interesse em inteligência artificial, inovação e desenvolvimento de soluções para o ambiente corporativo.">
+  <title data-i18n="index.title">Stephany Thomann | Tecnologia, IA e Inovação</title>
+  <meta name="description" data-i18n-content="index.desc" content="Cartão de visitas digital de Stephany Thomann: interesse em tecnologia, inteligência artificial e inovação.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head><body>
+  <a class="skip-link" href="#conteudo" data-i18n="common.skip">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Stephany Thomann - Início" data-i18n-aria="common.brandLabel">
+        <span class="brand__mark">ST</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu" data-i18n-aria="common.menu">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <div class="site-header__panel" id="menu-principal">
+        <nav class="nav" aria-label="Navegação principal" data-i18n-aria="common.navLabel">
+          <a class="nav__link is-current" aria-current="page" href="index.html" data-i18n="nav.home">Início</a>
+          <a class="nav__link" href="#conexoes" data-i18n="nav.connect">Conexões</a>
+          <a class="nav__link" href="trajetoria.html" data-i18n="nav.journey">Trajetória</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="common.langLabel">
+          <button type="button" class="lang-switch__btn" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+          <span class="lang-switch__sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <figure class="hero__photo" data-photo>
+          <img src="assets/foto-perfil.jpg" width="662" height="883" alt="Foto de Stephany Thomann sorrindo" data-i18n-alt="hero.alt" fetchpriority="high" decoding="async">
+          <span class="hero__photo-fallback" aria-hidden="true">ST</span>
+        </figure>
+
+        <div class="hero__text">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Tecnologia, curiosidade e inovação</p>
+          <h1 id="hero-title">Stephany Thomann</h1>
+          <p class="hero__lead" data-i18n="hero.p1">Sou estudante de tecnologia e jovem profissional em formação, com interesse em inteligência artificial, inovação e desenvolvimento de soluções para o ambiente corporativo.</p>
+          <p class="hero__lead hero__lead--secondary" data-i18n="hero.p2">Minha trajetória ainda está em construção. Gosto de aprender, explorar novas possibilidades e entender como a tecnologia pode transformar ideias em soluções que fazem diferença.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><hr class="divider"></div>
+
+    <section class="section" id="conexoes" aria-labelledby="connect-title">
+      <div class="container">
+        <h2 id="connect-title" class="section__title" data-i18n="connect.title">Minhas plataformas profissionais</h2>
+
+        <ul class="link-grid">
+          <li class="link-grid__item"><a class="link-card" data-link="linkedin"><span class="link-card__icon" data-icon="linkedin"></span><span class="link-card__name">LinkedIn</span><span class="link-card__desc" data-i18n="link.d.linkedin">Perfil profissional</span><span class="link-card__action" data-i18n="link.a.visit">Acessar</span><span class="link-card__hint" data-i18n="link.pending">Link em breve</span></a></li>
+          <li class="link-grid__item"><a class="link-card" data-link="github"><span class="link-card__icon" data-icon="github"></span><span class="link-card__name">GitHub</span><span class="link-card__desc" data-i18n="link.d.github">Projetos e códigos</span><span class="link-card__action" data-i18n="link.a.visit">Acessar</span><span class="link-card__hint" data-i18n="link.pending">Link em breve</span></a></li>
+          <li class="link-grid__item link-grid__item--wide"><a class="link-card" data-link="learn"><span class="link-card__icon" data-icon="cap"></span><span class="link-card__name">Microsoft Learn</span><span class="link-card__desc" data-i18n="link.d.learn">Estudos, aprendizados e tecnologias Microsoft.</span><span class="link-card__action" data-i18n="link.a.visit">Acessar</span><span class="link-card__hint" data-i18n="link.pending">Link em breve</span></a></li>
+          <li class="link-grid__item mail-card"><span class="link-card__icon" data-icon="mail"></span><span class="link-card__name" data-i18n="mail.personal">E-mail pessoal</span><a class="mail-card__addr" href="mailto:stephanyafesu@gmail.com">stephanyafesu@gmail.com</a><button type="button" class="mail-card__copy" data-copy="stephanyafesu@gmail.com" data-i18n="mail.copy">Copiar</button></li>
+          <li class="link-grid__item mail-card"><span class="link-card__icon" data-icon="mail"></span><span class="link-card__name" data-i18n="mail.school">E-mail acadêmico</span><a class="mail-card__addr" href="mailto:stephany.almeida2@senaisp.edu.br">stephany.almeida2@senaisp.edu.br</a><button type="button" class="mail-card__copy" data-copy="stephany.almeida2@senaisp.edu.br" data-i18n="mail.copy">Copiar</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container"><hr class="divider"></div>
+
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <p class="cta-card__eyebrow" data-i18n="cta.eyebrow">Conheça minha história</p>
+          <h2 id="cta-title" class="cta-card__title" data-i18n="cta.title">Minha trajetória na tecnologia.</h2>
+          <p class="cta-card__desc" data-i18n="cta.desc">Conheça um pouco mais sobre meus estudos, ferramentas, projetos e experiências no universo da tecnologia.</p>
+          <a class="cta-card__link" href="trajetoria.html" data-i18n="cta.button">Conhecer minha trajetória</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Stephany Thomann · Personal Website</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/background.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
