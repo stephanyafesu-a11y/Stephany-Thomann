@@ -354,3 +354,78 @@ button { font: inherit; }
 }
 [data-calm="true"] .reveal { opacity: 1; transform: none; }
 [data-calm="true"] *, [data-calm="true"] *::before, [data-calm="true"] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+
+/* ---------- 16. Textos centralizados (igual no celular e no computador) ---------- */
+/* Abertura, títulos e textos corridos ficam no centro; o conteúdo dentro dos
+   cartões continua alinhado à esquerda, que é mais fácil de ler. */
+main .hero__text, main .page-hero .container, main .section__title, main .section__desc,
+main .note, main .prose, main .closing, main .cta-card, main .connect-cta,
+main .back-row { text-align: center; }
+main .hero__lead, main .page-hero__lead, main .section__desc, main .note,
+main .prose p, main .closing p, main .cta-card__desc { margin-inline: auto; }
+main .chip-list, main .chip-list--values { justify-content: center; }
+main .story .prose, main .card .prose { text-align: left; }
+main .story .prose p { margin-inline: 0; }
+main .story--timeline .story__title { text-align: center; }
+main .timeline { max-width: 46rem; margin-inline: auto; }
+main .card .chip-list, main .project .chip-list { justify-content: flex-start; }
+main .story-pair.story-pair--single { max-width: 46rem; margin-inline: auto; }
+
+/* ---------- 17. Notebook e computador: aproveitar melhor a largura da tela ---------- */
+@media (min-width: 900px) and (max-width: 1599.98px) {
+  :root { --container: 1280px; }
+}
+@media (min-width: 900px) {
+  main .hero__lead { max-width: 62rem; font-size: 1.3rem; line-height: 1.6; }
+  main .hero__greet { font-size: 1.6rem; }
+  main .hero__bye { font-size: 1.3rem; }
+  main .page-hero__lead { max-width: 56rem; font-size: 1.25rem; }
+  main .section__desc, main .note { max-width: 56rem; font-size: 1.1rem; }
+  main .cta-card__desc { max-width: 48rem; font-size: 1.1rem; }
+  main .prose p, main .closing p { max-width: 62rem; font-size: 1.1rem; }
+  main .timeline { max-width: 62rem; }
+  main .story-pair.story-pair--single { max-width: 62rem; }
+  main .story .prose p { max-width: none; }
+  main .section__title { font-size: 2.3rem; }
+}
+@media (min-width: 900px) {
+  main .story--timeline { max-width: 62rem; margin-inline: auto; }
+  main .story p { max-width: none; }
+}
+
+@media (min-width: 1100px) {
+  main .hero__lead, main .page-hero__lead, main .section__desc, main .note,
+  main .prose p, main .closing p, main .cta-card__desc { max-width: 84ch; }
+  main .hero__text { max-width: 64rem; margin-inline: auto; }
+  main .timeline, main .story-pair.story-pair--single { max-width: 60rem; }
+  .hero h1 { font-size: clamp(3.4rem, 5.2vw, 5.4rem); }
+}
+@media (min-width: 1400px) and (max-width: 1599.98px) {
+  :root { --container: 1320px; }
+}
+.site-footer { text-align: center; }
+
+/* ---------- 18. Computador e notebook: caixinhas com conteúdo centralizado e letras maiores ---------- */
+/* Só a partir de 900px de largura: o celular continua exatamente como está. */
+@media (min-width: 900px) {
+  .link-card { justify-items: center; text-align: center; padding: 1.75rem 1.5rem; row-gap: .45rem; }
+  .link-card__icon { margin-bottom: .5rem; }
+  .link-card__icon svg { width: 2.1rem; height: 2.1rem; }
+  .link-card__name { font-size: 1.35rem; }
+  .link-card__desc { font-size: 1.05rem; line-height: 1.5; }
+  .link-card__action, .link-card__hint { font-size: 1.05rem; margin-top: .7rem; }
+
+  .mail-card {
+    grid-template-columns: 1fr; grid-template-areas: "icon" "name" "addr" "copy";
+    justify-items: center; text-align: center; row-gap: .45rem; padding: 1.75rem 1.5rem;
+  }
+  .mail-card .link-card__name { font-size: 1.35rem; }
+  .mail-card__addr { font-size: 1.1rem; padding: .3rem 0; min-height: 0; }
+  .mail-card__copy { padding: 0 1.5rem; font-size: 1rem; margin-top: .4rem; }
+
+  main .card--area, main .card--interest { text-align: center; }
+  main .card--area .card__icon, main .card--interest .card__icon { margin-inline: auto; }
+  main .card__text { font-size: 1.05rem; line-height: 1.55; }
+  main .card__title { font-size: 1.25rem; }
+  main .card--area .chip-list, main .card--interest .chip-list { justify-content: center; }
+}
