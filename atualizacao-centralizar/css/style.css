@@ -1,0 +1,432 @@
+/* VERSAO-CENTRALIZADA-02-12 */
+/* =========================================================
+   style.css — estilos compartilhados (base, componentes e página inicial)
+   MOBILE FIRST: as regras base valem para celulares; telas maiores são
+   tratadas com @media (min-width: ...).
+
+   Índice
+   1 Variáveis · 2 Base · 3 Layout · 4 Cabeçalho e menu · 5 Botões
+   6 Cartões de links · 7 Rodapé · 8 Efeitos (fundo, rolagem, luz do cursor)
+   9 Página inicial · 10 Acessibilidade · 11 Tablet · 12 Desktop
+   13 Telas grandes/TVs · 14 Ajustes especiais · 15 Menos movimento
+   ========================================================= */
+
+/* ---------- 1. Variáveis (paleta do projeto) ---------- */
+:root {
+  --c-bg: #111827;          /* azul bem escuro (base) */
+  --c-card: #1c2a41;        /* fundo dos cartões */
+  --c-blue: #2563EB;        /* azul tecnológico: botões e destaques */
+  --c-blue-light: #4f9dff;  /* azul claro: links e rótulos sobre fundo escuro */
+  --c-teal: #14B8A6;        /* turquesa: detalhes de tecnologia e inovação */
+  --c-amber: #F59E0B;       /* âmbar: uso moderado */
+  --c-text: #F1F5F9;        /* branco suave */
+  --c-muted: #94A3B8;       /* cinza */
+  --c-soft: #b9c6d9;        /* cinza claro para textos de apoio */
+  --c-border: rgba(148, 163, 184, 0.22);
+  --c-divider: #25344f;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --container: 1100px;      /* largura máxima do conteúdo (cresce em telas grandes) */
+  --touch: 2.75rem;         /* área mínima de toque (44px) */
+  --text-scale: 1;          /* ajustado pelo painel de acessibilidade */
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: calc(100% * var(--text-scale));
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--c-text);
+  overflow-wrap: break-word;   /* evita rolagem horizontal com textos longos */
+  background-color: var(--c-bg);
+  background-image:
+    radial-gradient(640px 400px at 92% -4%, rgba(37, 99, 235, 0.45), transparent 62%),
+    radial-gradient(520px 340px at -12% 28%, rgba(20, 184, 166, 0.26), transparent 62%),
+    radial-gradient(520px 320px at 100% 82%, rgba(245, 158, 11, 0.07), transparent 62%);
+  background-repeat: no-repeat;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--c-blue-light); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .6rem; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--c-amber); outline-offset: 3px; border-radius: 6px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--c-amber); color: #111827; padding: .6rem 1rem; border-radius: 8px; font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- 3. Layout ---------- */
+/* padding respeita o "notch" de celulares em modo paisagem (safe-area) */
+.container {
+  width: min(var(--container), 100%);
+  margin-inline: auto;
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+}
+.section { padding: 1.75rem 0; }
+.section__title { font-size: clamp(1.25rem, 4.8vw, 2rem); }
+.section__desc { color: var(--c-soft); max-width: 66ch; margin-bottom: 1.25rem; }
+
+/* Linha divisória em degradê */
+.divider { border: 0; height: 1px; margin: 0; background: linear-gradient(90deg, transparent, rgba(37, 99, 235, .7), rgba(20, 184, 166, .7), transparent); }
+
+/* Títulos principais com degradê (cor sólida como alternativa) */
+.hero h1, .page-hero h1 { color: var(--c-text); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero h1, .page-hero h1 {
+    background: linear-gradient(95deg, #F1F5F9 5%, #7db2ff 50%, #2dd4bf 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+}
+
+/* ---------- 4. Cabeçalho e menu ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(17, 24, 39, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--c-border);
+}
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 3.75rem; gap: 1rem; }
+.brand { text-decoration: none; display: inline-flex; min-width: var(--touch); min-height: var(--touch); align-items: center; justify-content: center; }
+.brand__mark {
+  display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  border-radius: 10px; font-weight: 700; letter-spacing: .02em;
+  color: var(--c-text); border: 1.5px solid var(--c-blue);
+  background: linear-gradient(135deg, rgba(37, 99, 235, .35), rgba(20, 184, 166, .15));
+}
+
+/* Painel do menu (celular): abre/fecha por JavaScript (classe .is-open) */
+.site-header__panel {
+  display: none; position: absolute; top: 100%; left: 0; right: 0;
+  flex-direction: column; align-items: stretch; gap: .5rem;
+  padding: .75rem max(1rem, env(safe-area-inset-left)) 1rem;
+  background: var(--c-bg); border-bottom: 1px solid var(--c-border);
+  max-height: calc(100vh - 3.75rem); overflow-y: auto;
+}
+.site-header__panel.is-open { display: flex; }
+
+.nav { display: flex; flex-direction: column; }
+.nav__link {
+  display: flex; align-items: center; min-height: var(--touch);
+  color: var(--c-muted); text-decoration: none; padding: 0 .25rem;
+  border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+}
+.nav__link.is-current { color: var(--c-text); border-color: var(--c-teal); }
+
+.lang-switch { display: flex; align-items: center; gap: .35rem; font-size: .95rem; padding-top: .25rem; }
+.lang-switch__sep { color: var(--c-muted); }
+.lang-switch__btn {
+  font-weight: 600; cursor: pointer; color: var(--c-muted);
+  min-width: var(--touch); min-height: var(--touch);
+  background: none; border: 1px solid transparent; border-radius: 10px; padding: 0 .6rem;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.lang-switch__btn[aria-pressed="true"] { color: var(--c-text); border-color: var(--c-blue); background: rgba(37, 99, 235, .2); }
+
+.menu-toggle {
+  display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+  width: var(--touch); height: var(--touch);
+  background: none; border: 1px solid var(--c-border); border-radius: 10px; cursor: pointer; padding: 0;
+}
+.menu-toggle__bar { display: block; width: 1.3rem; height: 2px; background: var(--c-text); margin: .15rem 0; transition: transform .2s, opacity .2s; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1) { transform: translateY(.45rem) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(3) { transform: translateY(-.45rem) rotate(-45deg); }
+
+/* ---------- 5. Botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: var(--touch); padding: .7rem 1.5rem; border-radius: 12px; font-weight: 600;
+  text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.btn--primary { background: var(--c-blue); color: #fff; }
+.btn--ghost { border-color: var(--c-border); color: var(--c-text); }
+.btn:active { transform: scale(.98); }   /* feedback ao toque */
+
+/* ---------- 6. Cartões de plataformas profissionais ----------
+   Celular: 2 colunas; o último cartão ocupa a linha inteira. */
+.link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+.link-grid__item--wide, .link-grid__item.mail-card { grid-column: 1 / -1; }
+
+/* Cartões de e-mail: endereço visível + botão copiar (não depende de app de e-mail) */
+.mail-card {
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "icon name copy" "addr addr addr";
+  align-items: center; column-gap: .75rem; row-gap: .4rem; padding: 1rem; border-radius: 18px;
+  background: linear-gradient(160deg, #213150, #1a2740); border: 1px solid rgba(79, 157, 255, .22);
+}
+.mail-card .link-card__icon { grid-area: icon; margin: 0; }
+.mail-card .link-card__name { grid-area: name; }
+.mail-card__addr {
+  grid-area: addr; display: block; min-height: var(--touch); padding: .6rem 0; color: var(--c-blue-light);
+  overflow-wrap: anywhere; word-break: break-word; font-size: .98rem; text-decoration: underline; text-underline-offset: 3px;
+}
+.mail-card__copy {
+  grid-area: copy; min-height: var(--touch); padding: 0 1rem; cursor: pointer; font: inherit; font-weight: 600; font-size: .9rem;
+  color: var(--c-text); background: rgba(20, 184, 166, .12); border: 1px solid rgba(20, 184, 166, .5); border-radius: 999px;
+}
+.mail-card__copy.is-done { background: rgba(20, 184, 166, .3); }
+
+.link-card, .card { position: relative; isolation: isolate; }
+.link-card {
+  display: grid;
+  grid-template-areas: "icon" "name" "desc" "action";
+  justify-items: start; align-content: start; row-gap: .3rem;
+  height: 100%; padding: 1rem; border-radius: 18px;
+  text-decoration: none; color: var(--c-text);
+  background: linear-gradient(160deg, #213150, #1a2740); border: 1px solid rgba(79, 157, 255, .22);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.link-card__icon { grid-area: icon; display: inline-grid; color: var(--c-teal); margin-bottom: .35rem; filter: drop-shadow(0 0 8px rgba(20, 184, 166, .45)); }
+.link-card__icon svg { width: 1.45rem; height: 1.45rem; }
+.link-card__name { grid-area: name; font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.link-card__desc { grid-area: desc; color: var(--c-soft); font-size: .92rem; line-height: 1.4; }
+.link-card__action,
+.link-card__hint { grid-area: action; margin-top: .45rem; font-size: .92rem; }
+.link-card__action { color: var(--c-blue-light); }
+.link-card__action::after { content: " \2197"; content: " \2197" / ""; font-size: .85em; }
+.link-card__hint { display: none; color: var(--c-amber); }
+.link-card:active, .link-card:focus-visible { border-color: var(--c-blue-light); }
+
+/* Cartão largo (celular/tablet): ícone + nome + ação na 1ª linha, descrição abaixo */
+@media (max-width: 899.98px) {
+  .link-grid__item--wide .link-card {
+    grid-template-areas: "icon name action" "desc desc desc";
+    grid-template-columns: auto 1fr auto; align-items: center; column-gap: .75rem;
+  }
+  .link-grid__item--wide .link-card__icon { margin-bottom: 0; }
+  .link-grid__item--wide .link-card__action,
+  .link-grid__item--wide .link-card__hint { margin-top: 0; justify-self: end; }
+  .link-grid__item--wide .link-card__desc { margin-top: .25rem; }
+}
+
+/* Placeholder: link ainda não informado (não é clicável) */
+.link-card.is-placeholder { cursor: not-allowed; opacity: .8; }
+.link-card.is-placeholder .link-card__action { display: none; }
+.link-card.is-placeholder .link-card__hint { display: block; }
+
+/* ---------- 7. Rodapé ---------- */
+.site-footer { padding: 1.5rem 0 5.5rem; color: var(--c-muted); font-size: .85rem; letter-spacing: .03em; text-transform: uppercase; }
+.site-footer p { margin: 0; }
+
+/* ---------- 8. Efeitos ---------- */
+/* Canvas do fundo (js/background.js): fica atrás de tudo e ignora toques */
+.bg-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: -1; pointer-events: none; }
+
+/* Barra de progresso de leitura */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none;
+  transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--c-blue), var(--c-teal), var(--c-amber));
+}
+
+/* Aparecer ao rolar: a classe .reveal só é adicionada por JavaScript (sem JS, tudo fica visível) */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--reveal-delay, 0ms); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Luz que acompanha o cursor dentro dos cartões (posição definida por JavaScript) */
+.link-card::before, .card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(230px circle at var(--mx, 50%) var(--my, 50%), rgba(20, 184, 166, .2), transparent 70%);
+  opacity: 0; transition: opacity .25s;
+}
+
+/* Efeitos de "passar o mouse": só em dispositivos com mouse, nunca essenciais */
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover { color: var(--c-text); border-color: var(--c-teal); }
+  .lang-switch__btn:hover { color: var(--c-text); }
+  .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37, 99, 235, .45); }
+  .btn--ghost:hover { border-color: var(--c-teal); transform: translateY(-2px); }
+  .link-card:hover { transform: translateY(-4px); border-color: var(--c-teal); box-shadow: var(--shadow), 0 0 24px rgba(20, 184, 166, .22); }
+  .link-card:hover::before, .card:hover::before { opacity: 1; }
+  .link-card.is-placeholder:hover { transform: none; border-color: rgba(79, 157, 255, .22); box-shadow: none; }
+  .cta-card__link:hover { text-decoration: underline; }
+}
+
+/* ---------- 9. Página inicial (base mobile) ---------- */
+.eyebrow { color: var(--c-teal); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .5rem; }
+
+.hero { position: relative; padding: 1.75rem 0 1.5rem; overflow: hidden; }
+/* Detalhe de circuito discreto ao fundo */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url("../assets/circuit.svg") right top / 260px repeat;
+  opacity: .12;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 75%);
+  mask-image: linear-gradient(to left, #000, transparent 75%);
+}
+/* Abertura: só texto, ocupando toda a largura */
+.hero__inner { display: block; }
+.hero h1 { font-size: clamp(2.2rem, 11vw, 4.6rem); letter-spacing: -.01em; margin-bottom: .6rem; }
+.hero__lead { font-size: clamp(.95rem, 3.8vw, 1.15rem); line-height: 1.5; color: var(--c-soft); max-width: 60ch; margin: 0 0 .8rem; }
+.hero__lead--secondary { color: var(--c-muted); }
+.hero__greet { margin: 0 0 .5rem; font-weight: 700; font-size: clamp(1rem, 4vw, 1.3rem); color: var(--c-text); }
+.hero__bye { margin: .5rem 0 0; font-weight: 600; font-size: clamp(.9rem, 3.4vw, 1.1rem); color: var(--c-text); }
+
+/* Bloco de convite para a trajetória */
+.cta-card {
+  padding: 1.1rem; border-radius: 18px;
+  background: radial-gradient(360px 200px at 100% 0%, rgba(20, 184, 166, .26), transparent 70%), linear-gradient(160deg, #1d3a68, #16243a);
+  border: 1px solid rgba(79, 157, 255, .4);
+  box-shadow: 0 0 34px rgba(37, 99, 235, .22);
+}
+.cta-card__eyebrow { color: var(--c-blue-light); font-size: .8rem; font-weight: 500; text-transform: uppercase; margin-bottom: .5rem; }
+.cta-card__title { font-size: clamp(1.25rem, 5.4vw, 2rem); margin-bottom: .6rem; }
+.cta-card__desc { color: #dbe4f0; font-size: .95rem; max-width: 60ch; margin-bottom: .5rem; }
+.cta-card__link { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--c-blue-light); font-weight: 500; text-decoration: none; }
+.cta-card__link::after { content: " \2197"; content: " \2197" / ""; margin-left: .45rem; }
+
+/* ---------- 11. Tablet (>= 768px) ---------- */
+@media (min-width: 768px) {
+  .section { padding: 2.5rem 0; }
+  .site-header__inner { min-height: 4rem; }
+
+  /* Menu horizontal: some o botão hambúrguer */
+  .menu-toggle { display: none; }
+  .site-header__panel {
+    display: flex; position: static; flex-direction: row; align-items: center; gap: 1.5rem;
+    padding: 0; background: none; border: 0; max-height: none; overflow: visible;
+  }
+  .nav { flex-direction: row; gap: 1.25rem; }
+  .nav__link { font-size: .95rem; }
+  .lang-switch { padding-top: 0; }
+
+  .hero { padding: 3rem 0 2.5rem; }
+  .eyebrow { font-size: .9rem; }
+
+  .link-grid { gap: .9rem; }
+  .link-card { padding: 1.25rem; }
+  .cta-card { padding: 2rem; border-radius: 22px; }
+}
+
+/* ---------- 12. Notebook e desktop ---------- */
+@media (min-width: 900px) {
+  /* Três plataformas lado a lado */
+  .link-grid { grid-template-columns: repeat(6, 1fr); }
+  .link-grid__item { grid-column: span 2; }
+  .link-grid__item--wide { grid-column: span 2; }
+  .link-grid__item.mail-card { grid-column: span 3; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 3rem 0; }
+  .hero { padding: 4rem 0 3rem; }
+  .cta-card { padding: 2.5rem; }
+}
+
+/* ---------- 13. Telas grandes e Smart TVs ---------- */
+/* Tudo usa rem: aumentar a fonte base amplia a página; o conteúdo mantém largura máxima */
+@media (min-width: 1600px) {
+  html { font-size: calc(112.5% * var(--text-scale)); }
+  :root { --container: 1240px; }
+}
+@media (min-width: 2200px) {
+  html { font-size: calc(137.5% * var(--text-scale)); }
+  :root { --container: 1400px; }
+}
+
+/* ---------- 14. Ajustes especiais ---------- */
+/* Celular na horizontal (pouca altura): cabeçalho não fica fixo para ganhar espaço */
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-header { position: static; }
+  .hero { padding: 1.25rem 0 1rem; }
+}
+
+/* ---------- 15. Menos movimento (preferência do aparelho OU botão do painel) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+[data-calm="true"] .reveal { opacity: 1; transform: none; }
+[data-calm="true"] *, [data-calm="true"] *::before, [data-calm="true"] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+
+/* ---------- 16. Textos centralizados (igual no celular e no computador) ---------- */
+/* Abertura, títulos e textos corridos ficam no centro; o conteúdo dentro dos
+   cartões continua alinhado à esquerda, que é mais fácil de ler. */
+main .hero__text, main .page-hero .container, main .section__title, main .section__desc,
+main .note, main .prose, main .closing, main .cta-card, main .connect-cta,
+main .back-row { text-align: center; }
+main .hero__lead, main .page-hero__lead, main .section__desc, main .note,
+main .prose p, main .closing p, main .cta-card__desc { margin-inline: auto; }
+main .chip-list, main .chip-list--values { justify-content: center; }
+main .story .prose, main .card .prose { text-align: left; }
+main .story .prose p { margin-inline: 0; }
+main .story--timeline .story__title { text-align: center; }
+main .timeline { max-width: 46rem; margin-inline: auto; }
+main .card .chip-list, main .project .chip-list { justify-content: flex-start; }
+main .story-pair.story-pair--single { max-width: 46rem; margin-inline: auto; }
+
+/* ---------- 17. Notebook e computador: aproveitar melhor a largura da tela ---------- */
+@media (min-width: 900px) and (max-width: 1599.98px) {
+  :root { --container: 1280px; }
+}
+@media (min-width: 900px) {
+  main .hero__lead { max-width: 62rem; font-size: 1.3rem; line-height: 1.6; }
+  main .hero__greet { font-size: 1.6rem; }
+  main .hero__bye { font-size: 1.3rem; }
+  main .page-hero__lead { max-width: 56rem; font-size: 1.25rem; }
+  main .section__desc, main .note { max-width: 56rem; font-size: 1.1rem; }
+  main .cta-card__desc { max-width: 48rem; font-size: 1.1rem; }
+  main .prose p, main .closing p { max-width: 62rem; font-size: 1.1rem; }
+  main .timeline { max-width: 62rem; }
+  main .story-pair.story-pair--single { max-width: 62rem; }
+  main .story .prose p { max-width: none; }
+  main .section__title { font-size: 2.3rem; }
+}
+@media (min-width: 900px) {
+  main .story--timeline { max-width: 62rem; margin-inline: auto; }
+  main .story p { max-width: none; }
+}
+
+@media (min-width: 1100px) {
+  main .hero__lead, main .page-hero__lead, main .section__desc, main .note,
+  main .prose p, main .closing p, main .cta-card__desc { max-width: 84ch; }
+  main .hero__text { max-width: 64rem; margin-inline: auto; }
+  main .timeline, main .story-pair.story-pair--single { max-width: 60rem; }
+  .hero h1 { font-size: clamp(3.4rem, 5.2vw, 5.4rem); }
+}
+@media (min-width: 1400px) and (max-width: 1599.98px) {
+  :root { --container: 1320px; }
+}
+.site-footer { text-align: center; }
+
+/* ---------- 18. Computador e notebook: caixinhas com conteúdo centralizado e letras maiores ---------- */
+/* Só a partir de 900px de largura: o celular continua exatamente como está. */
+@media (min-width: 900px) {
+  .link-card { justify-items: center; text-align: center; padding: 1.75rem 1.5rem; row-gap: .45rem; }
+  .link-card__icon { margin-bottom: .5rem; }
+  .link-card__icon svg { width: 2.1rem; height: 2.1rem; }
+  .link-card__name { font-size: 1.35rem; }
+  .link-card__desc { font-size: 1.05rem; line-height: 1.5; }
+  .link-card__action, .link-card__hint { font-size: 1.05rem; margin-top: .7rem; }
+
+  .mail-card {
+    grid-template-columns: 1fr; grid-template-areas: "icon" "name" "addr" "copy";
+    justify-items: center; text-align: center; row-gap: .45rem; padding: 1.75rem 1.5rem;
+  }
+  .mail-card .link-card__name { font-size: 1.35rem; }
+  .mail-card__addr { font-size: 1.1rem; padding: .3rem 0; min-height: 0; }
+  .mail-card__copy { padding: 0 1.5rem; font-size: 1rem; margin-top: .4rem; }
+
+  main .card--area, main .card--interest { text-align: center; }
+  main .card--area .card__icon, main .card--interest .card__icon { margin-inline: auto; }
+  main .card__text { font-size: 1.05rem; line-height: 1.55; }
+  main .card__title { font-size: 1.25rem; }
+  main .card--area .chip-list, main .card--interest .chip-list { justify-content: center; }
+}
