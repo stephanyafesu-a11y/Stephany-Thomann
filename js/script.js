@@ -258,18 +258,6 @@
   }
 
   /* ---------------------------------------------------------
-     5. FOTO DE PERFIL (mostra as iniciais se a imagem não carregar)
-     --------------------------------------------------------- */
-  function initPhoto() {
-    var box = document.querySelector('[data-photo]');
-    var img = box && box.querySelector('img');
-    if (!img) return;
-    function markMissing() { box.classList.add('is-missing'); }
-    img.addEventListener('error', markMissing);
-    if (img.complete && img.naturalWidth === 0) markMissing();
-  }
-
-  /* ---------------------------------------------------------
      6. NAVEGAÇÃO POR SEÇÕES (scrollspy)
      Destaca no menu a seção que está na tela.
      --------------------------------------------------------- */
@@ -381,7 +369,6 @@
     initMenu();
     initLanguage();
     initLinks();
-    initPhoto();
     initScrollSpy();
     initReveal();
     initScrollProgress();

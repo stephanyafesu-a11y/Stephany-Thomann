@@ -24,7 +24,6 @@ window.SITE_TEXT = Object.freeze({
     "index.desc": "Digital business card of Stephany Thomann: interest in technology, artificial intelligence and innovation.",
     "traj.title": "Journey | Stephany Thomann",
     "traj.desc": "Journey, skills, projects and goals of Stephany Thomann in the technology field.",
-    "hero.alt": "Photo of Stephany Thomann smiling",
     "hero.eyebrow": "Technology, curiosity and new possibilities",
     "hero.greet": "Hello! You are very welcome!",
     "hero.p1": "I am a technology student interested in artificial intelligence, development and communication. I am curious about new technologies and about developing solutions that can help people and organizations.",
