@@ -285,7 +285,9 @@ button { font: inherit; }
 .hero__photo.is-missing .hero__photo-fallback { display: grid; }
 .hero h1 { font-size: clamp(1.5rem, 6.6vw, 3.4rem); letter-spacing: -.01em; margin-bottom: .6rem; }
 .hero__lead { font-size: clamp(.84rem, 3.3vw, 1.1rem); line-height: 1.5; color: var(--c-soft); max-width: 52ch; margin: 0 0 .6rem; }
-.hero__lead--secondary { color: var(--c-muted); margin-bottom: 0; }
+.hero__lead--secondary { color: var(--c-muted); }
+.hero__greet { margin: 0 0 .5rem; font-weight: 700; font-size: clamp(1rem, 4vw, 1.3rem); color: var(--c-text); }
+.hero__bye { margin: .5rem 0 0; font-weight: 600; font-size: clamp(.9rem, 3.4vw, 1.1rem); color: var(--c-text); }
 
 /* Bloco de convite para a trajetória */
 .cta-card {
